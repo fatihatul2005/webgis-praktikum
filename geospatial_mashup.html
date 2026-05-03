@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Geospatial Mashup</title>
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+#map { width: 100%; height: 600px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script>
+// Inisialisasi peta pada elemen dengan id 'map'
+// setVew([lat, lng], zoomLevel)
+var mymap = L.map('map').setVew([-7.666001, 110.418420], 14);
+
+// Menambahkan basemap OpenStreetMap (gratis, tanpa API key)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+maxZoom: 19,
+attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">
+OpenStreetMap</a> contributors'
+}).addTo(mymap);
+
+// Marker — objek titik
+// L.marker([lat, lng]).addTo(map)
+var marker = L.marker([-7.6660001, 110.418420])
+.addTo(mymap);
+
+// Menambahkan popup pada marker
+marker.bindPopup('<b>Lokasi A</b><br>Deskripsi lokasi ini.');
+
+// Circle — objek lingkaran
+// Parameter: koordinat pusat, opsi styling
+var circle = L.circle([-7.668886, 110.428708], {
+color: '#FF1493', // Warna garis tepi
+fillColor: '#FFC0CB', // Warna isian
+fillOpacity: 0.5, // Transparansi isian (0.0 – 1.0)
+radius: 200 // Radius dalam meter
+}).addTo(mymap);
+circle.bindPopup('Radius 200 meter dari titik ini.');
+
+// Polygon — objek area
+// Parameter: array pasangan [lat, lng] tiap sudut poligon
+var polygon = L.polygon([
+[-7.68113, 110.405822],
+[-7.663336, 110.412928],
+[-7.659538, 110.395438],
+[-7.676913, 110.391036]
+], {
+color: '#2E8B58', // Warna garis tepi
+fillColor: '#00FF7F', // Warna isian
+fillOpacity: 0.3 // Transparansi isian
+}).addTo(mymap);
+polygon.bindPopup('Area Kawasan A');
+
+// Polyline — objek garis
+// Parameter: array pasangan [lat, lng] tiap titik simpul garis
+var polyline = L.polyline([
+[-7.682778, 110.419555],
+[-7.678259, 110.417517],
+[-7.667438, 110.417773]
+], {
+color: '#FF0000', // Warna garis
+weight: 3, // Ketebalan garis (px)
+opacity: 0.8 // Transparansi garis
+}).addTo(mymap);
+polyline.bindPopup('Jalur / Garis A');
+>/script>
+</body>
+</html>
